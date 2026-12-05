@@ -1,0 +1,17 @@
+configuration:
+  log_level:
+    name: Log level
+    description: Verbosity of the add-on log.
+  lan_access:
+    name: Direct LAN access
+    description: >-
+      Also serve the web interface on port 8099 of the Home Assistant host,
+      protected by HomeAsset's own login (default admin / admin, change it
+      from Settings). When off, the interface is reachable only from the
+      Home Assistant sidebar.
+  adguard_username:
+    name: AdGuard Home username
+    description: Username for the DHCP integration with AdGuard Home (optional).
+  adguard_password:
+    name: AdGuard Home password
+    description: Password for the DHCP integration with AdGuard Home (optional).

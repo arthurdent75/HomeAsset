@@ -1,3 +1,6 @@
+**Version 0.3.1**
+- Fix: after an update the browser could keep using the old scripts from its cache, leaving the menu and other texts empty. Pages now always load the scripts of the installed version
+
 **Version 0.3.0**
 - Multilingual interface: English, Italian, French, German, Spanish and Portuguese. By default the language follows Home Assistant, then the browser, falling back to English; a fixed language can be chosen in Settings → Language. It also applies to error messages and to Home Assistant notifications
 - Custom translations: put a `<code>.json` file in the `translations` folder of the add-on configuration to fix the texts of a language or add a new one; `example.json.example` in the same folder lists all the texts. See the README for details

@@ -1,6 +1,6 @@
 # La versione è aggiornata da publish.sh (da app/__init__.py): non modificarla a mano.
 name: HomeAsset
-version: "0.2.2"
+version: "0.3.0"
 slug: homeasset
 description: Home network device inventory, IP scanner and monitoring
 url: https://github.com/arthurdent75/HomeAsset

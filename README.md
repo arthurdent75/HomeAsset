@@ -104,7 +104,7 @@ The interface is at `http://<server-ip>:8099`. The first login is
 
 On first start HomeAsset suggests a range to scan by itself: the network of
 the machine it runs on (at most 254 addresses). Check it on the
-**Ranges and Areas** page, then wait for the first scan: devices appear as
+**Ranges & Areas** page, then wait for the first scan: devices appear as
 they are found.
 
 ### Ranges and areas
@@ -161,8 +161,8 @@ You can turn it on in three ways:
   box at the top selects all the devices visible with the current filters,
   for example all the devices of an area) and use *Enable monitoring* or
   *Disable monitoring* in the bar that appears;
-- **a whole area**: on the **Ranges and Areas** page, *Monitor all* or
-  *Do not monitor* on the area card. It applies to the devices present at
+- **a whole area**: on the **Ranges & Areas** page, *Monitor all* or
+  *Don't monitor* on the area card. It applies to the devices present at
   that moment; devices found later must be enabled separately.
 
 Notifications appear:
@@ -171,7 +171,7 @@ Notifications appear:
 - as browser notifications, if you enable them in **Settings →
   Notifications** (only while a HomeAsset tab is open);
 - in **Home Assistant**, as persistent notifications: in **Settings →
-  Home Assistant notifications** choose which events to send and try it with
+  Notifications in Home Assistant** choose which events to send and try it with
   *Send test notification* (it applies to all monitored devices). "Offline"
   and "back online" for the same device replace each other. As an add-on it
   works out of the box; with Docker you need `HA_URL` and `HA_TOKEN` in the
@@ -192,6 +192,56 @@ If your home DHCP server is AdGuard Home, HomeAsset can read its leases:
 **Reserved** addresses appear in the inventory even when the device is off
 and are never shown as free. HomeAsset only reads: it never changes anything
 in AdGuard Home.
+
+## Language
+
+By default the language is chosen automatically (**Settings → Language →
+Automatic**):
+
+1. the language of **Home Assistant** (add-on, or Docker with `HA_URL` and
+   `HA_TOKEN`), checked again every 30 minutes;
+2. without Home Assistant, the language of the **browser**: each person sees
+   HomeAsset in the language of their own browser;
+3. **English**, if neither is available.
+
+You can also choose a fixed language in **Settings → Language**: English,
+Italiano, Français, Deutsch, Español and Português are included. A fixed
+language applies to everyone using HomeAsset. The language also applies to
+error messages and to the notifications sent to Home Assistant (with
+*Automatic* and no Home Assistant language, notifications are in English).
+Settings show which language was detected and where it comes from.
+
+### Custom translations
+
+You can fix a translation or add a missing language with a file of your own,
+without waiting for a new version:
+
+1. open the `translations` folder inside the data folder (add-on:
+   `addon_configs/<prefix>_homeasset/translations`, reachable from Samba or
+   the File editor add-on; Docker: `data/translations`);
+2. copy `example.json.example` to `<code>.json`, where `<code>` is the
+   language code: `it.json` to change some Italian texts, `nl.json` or
+   `pt-BR.json` to add a new language;
+3. translate the texts you want and delete the others; for a new language
+   also set `_meta.name` (the name shown in the menu) and `_meta.locale`
+   (used for dates and numbers);
+4. reload the page: no restart is needed. A new language appears in
+   **Settings → Language**.
+
+Rules:
+
+- for an included language, only the texts in your file replace the
+  built-in ones; everything else stays as it is, and new texts added by
+  future versions keep working;
+- in a new language, missing texts are shown in English; the settings show
+  how much of it is translated;
+- keep the words in braces, such as `{count}` or `{ip}`, unchanged: they are
+  replaced with the actual values. Keys ending in `_one` / `_other` are the
+  singular and plural forms;
+- `example.json.example` is rewritten at every start with all the texts of
+  the installed version: do not edit it, copy it;
+- a file with errors is ignored and the problem is shown in
+  **Settings → Language**.
 
 ## Data and backup
 

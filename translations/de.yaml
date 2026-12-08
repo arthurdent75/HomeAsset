@@ -1,0 +1,17 @@
+configuration:
+  log_level:
+    name: Protokollstufe
+    description: Detailgrad des Add-on-Protokolls.
+  lan_access:
+    name: Direkter LAN-Zugriff
+    description: >-
+      Stellt die Weboberfläche zusätzlich auf Port 8099 des Home-Assistant-Hosts
+      bereit, geschützt durch die Anmeldung von HomeAsset (Standard admin /
+      admin, in den Einstellungen ändern). Wenn deaktiviert, ist die
+      Oberfläche nur über die Seitenleiste von Home Assistant erreichbar.
+  adguard_username:
+    name: AdGuard-Home-Benutzer
+    description: Benutzer für die DHCP-Integration mit AdGuard Home (optional).
+  adguard_password:
+    name: AdGuard-Home-Passwort
+    description: Passwort für die DHCP-Integration mit AdGuard Home (optional).

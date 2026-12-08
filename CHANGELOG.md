@@ -1,3 +1,11 @@
+**Version 0.3.0**
+- Multilingual interface: English, Italian, French, German, Spanish and Portuguese. By default the language follows Home Assistant, then the browser, falling back to English; a fixed language can be chosen in Settings → Language. It also applies to error messages and to Home Assistant notifications
+- Custom translations: put a `<code>.json` file in the `translations` folder of the add-on configuration to fix the texts of a language or add a new one; `example.json.example` in the same folder lists all the texts. See the README for details
+- Events are shown in the current language (events recorded by earlier versions keep their original text)
+- The CSV export uses the column names of the chosen language
+- Add-on options translated into French, German, Spanish and Portuguese
+- The French, German, Spanish and Portuguese texts are a first translation: corrections are welcome
+
 **Version 0.2.2**
 - Device type icons are now Material Design Icons (the same as Home Assistant) instead of emoji
 - The device type selectors (table filter and device details) show the icon next to each type

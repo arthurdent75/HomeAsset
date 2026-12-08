@@ -1,0 +1,17 @@
+configuration:
+  log_level:
+    name: Niveau de journal
+    description: Niveau de détail du journal de l'add-on.
+  lan_access:
+    name: Accès direct depuis le LAN
+    description: >-
+      Rend aussi l'interface web accessible sur le port 8099 de l'hôte Home
+      Assistant, protégée par la connexion de HomeAsset (admin / admin par
+      défaut, à changer dans Paramètres). Si désactivé, l'interface ne
+      s'ouvre que depuis la barre latérale de Home Assistant.
+  adguard_username:
+    name: Utilisateur AdGuard Home
+    description: Utilisateur pour l'intégration DHCP avec AdGuard Home (facultatif).
+  adguard_password:
+    name: Mot de passe AdGuard Home
+    description: Mot de passe pour l'intégration DHCP avec AdGuard Home (facultatif).
